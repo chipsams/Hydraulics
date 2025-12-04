@@ -1,0 +1,46 @@
+{
+	"credit": "Made with Blockbench",
+	"render_type": "minecraft:cutout",
+	"textures": {
+		"0": "hydraulics:block/pipe/tankbottom",
+		"1": "hydraulics:block/pipe/tankside",
+		"2": "hydraulics:block/pipe/tanktop",
+		"particle": "hydraulics:block/pipe/tankbottom"
+	},
+	"elements": [
+		{
+			"from": [1.99, 1.99, 1.99],
+			"to": [14.01, 14.01, 14.01],
+			"rotation": {"angle": 0, "axis": "x", "origin": [0, 1, -7]},
+			"faces": {
+				"north": {"uv": [2, 2, 14, 14], "texture": "#1"},
+				"east": {"uv": [2, 2, 14, 14], "texture": "#1"},
+				"south": {"uv": [2, 2, 14, 14], "texture": "#1"},
+				"west": {"uv": [2, 2, 14, 14], "texture": "#1"},
+				"up": {"uv": [2, 2, 14, 14], "texture": "#2"},
+				"down": {"uv": [2, 2, 14, 14], "texture": "#0"}
+			}
+		},
+		{
+			"from": [3, 14, 3],
+			"to": [13, 15, 13],
+			"rotation": {"angle": 0, "axis": "x", "origin": [0, 1, -7]},
+			"faces": {
+				"north": {"uv": [3, 1, 13, 2], "texture": "#1"},
+				"east": {"uv": [3, 1, 13, 2], "texture": "#1"},
+				"south": {"uv": [3, 1, 13, 2], "texture": "#1"},
+				"west": {"uv": [3, 1, 13, 2], "texture": "#1"},
+				"up": {"uv": [3, 3, 13, 13], "texture": "#2"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "tank2",
+			"origin": [0, 1, 0],
+			"rotation": [90, 0, 0],
+			"color": 0,
+			"children": [0, 1]
+		}
+	]
+}

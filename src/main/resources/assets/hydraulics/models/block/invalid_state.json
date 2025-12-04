@@ -1,0 +1,36 @@
+{
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "hydraulics:block/pipe/invalid_pipestate",
+		"particle": "hydraulics:block/pipe/invalid_pipestate"
+	},
+	"elements": [
+		{
+			"from": [7.99, 3.99, 3.99],
+			"to": [8.01, 12.01, 12.01],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [4, 4, 12, 12], "texture": "#0"},
+				"west": {"uv": [4, 4, 12, 12], "texture": "#0"}
+			}
+		},
+		{
+			"from": [3.99, 3.99, 7.99],
+			"to": [12.01, 12.01, 8.01],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [4, 4, 12, 12], "texture": "#0"},
+				"south": {"uv": [4, 4, 12, 12], "texture": "#0"}
+			}
+		},
+		{
+			"from": [3.99, 7.99, 3.99],
+			"to": [12.01, 8.01, 12.01],
+			"rotation": {"angle": 0, "axis": "z", "origin": [8, 8, 8]},
+			"faces": {
+				"up": {"uv": [4, 4, 12, 12], "rotation": 270, "texture": "#0"},
+				"down": {"uv": [4, 4, 12, 12], "rotation": 270, "texture": "#0"}
+			}
+		}
+	]
+}

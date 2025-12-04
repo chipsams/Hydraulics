@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "pristine-hydraulics",
+  "version": "${version}",
+  "name": "Pristine Hydraulics",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/pristine-hydraulics/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "hhlsdfjsefojl.pristinehydraulics.client.PristineHydraulicsClient"
+    ],
+    "main": [
+      "hhlsdfjsefojl.pristinehydraulics.PristineHydraulics"
+    ]
+  },
+  "mixins": [
+    "pristine-hydraulics.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.7",
+    "fabric": "*",
+    "minecraft": "1.20.1"
+  }
+}
