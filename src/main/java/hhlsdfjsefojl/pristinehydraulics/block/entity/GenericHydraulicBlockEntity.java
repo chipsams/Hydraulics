@@ -58,7 +58,7 @@ public class GenericHydraulicBlockEntity extends BlockEntity implements Hydrauli
 
     public static void tick(World world, BlockPos pos, BlockState state, GenericHydraulicBlockEntity be) {
         if(world.isReceivingRedstonePower(pos)){
-            be.fluidQty = world.getReceivedRedstonePower(pos)/15 * be.fluidCapacity;
+            be.fluidQty = (int) ((float) (world.getReceivedRedstonePower(pos)-1)/14 * be.fluidCapacity);
         }
 
         Direction[] dirs = Direction.values();
@@ -76,7 +76,7 @@ public class GenericHydraulicBlockEntity extends BlockEntity implements Hydrauli
                     (((HydraulicInterface) targetEntity).getPressure(targetState, dir.getOpposite()))
                 ) * be.fluidCapacity * be.flowPortion;
 
-                be.flowRate[i] = (int) (be.flowRate[i] * 0.0f + targetFlow * 1.0f);
+                be.flowRate[i] = (int) (be.flowRate[i] * 0.5f + targetFlow * 0.5f);
                 be.fluidQty -= ((HydraulicInterface) targetEntity).sendFluid(targetState, dir.getOpposite(), Math.max(Math.min(be.flowRate[i], be.fluidQty),0));
 
             } else {

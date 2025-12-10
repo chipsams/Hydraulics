@@ -1,8 +1,10 @@
 {
+	"format_version": "1.21.6",
 	"credit": "Made with Blockbench",
 	"render_type": "minecraft:cutout",
 	"textures": {
 		"0": "hydraulics:block/pipe/pipeside",
+		"1": "hydraulics:block/pipe/pipesideinner",
 		"particle": "hydraulics:block/pipe/pipeside"
 	},
 	"elements": [
@@ -15,6 +17,17 @@
 				"up": {"uv": [2, 5, 14, 11], "rotation": 90, "texture": "#0"},
 				"down": {"uv": [2, 5, 14, 11], "rotation": 90, "texture": "#0"}
 			}
+		},
+		{
+			"from": [11, 11, 14],
+			"to": [5, 5, 2],
+			"rotation": {"angle": 0, "axis": "y", "origin": [6, 6, 12]},
+			"faces": {
+				"east": {"uv": [14, 11, 2, 5], "texture": "#1"},
+				"west": {"uv": [14, 11, 2, 5], "texture": "#1"},
+				"up": {"uv": [14, 11, 2, 5], "rotation": 90, "texture": "#1"},
+				"down": {"uv": [14, 11, 2, 5], "rotation": 90, "texture": "#1"}
+			}
 		}
 	],
 	"groups": [
@@ -22,7 +35,7 @@
 			"name": "pipe",
 			"origin": [0, 0, 0],
 			"color": 0,
-			"children": [0]
+			"children": [0, 1]
 		}
 	]
 }

@@ -1,10 +1,13 @@
 {
+	"format_version": "1.21.6",
 	"credit": "Made with Blockbench",
 	"render_type": "minecraft:cutout",
 	"textures": {
 		"0": "hydraulics:block/pipe/tankbottom",
 		"1": "hydraulics:block/pipe/tankside",
 		"2": "hydraulics:block/pipe/tanktop",
+		"3": "hydraulics:block/pipe/tanksideinner",
+		"4": "hydraulics:block/pipe/tankbottominner",
 		"particle": "hydraulics:block/pipe/tankbottom"
 	},
 	"elements": [
@@ -19,6 +22,20 @@
 				"west": {"uv": [2, 2, 14, 14], "texture": "#1"},
 				"up": {"uv": [2, 2, 14, 14], "texture": "#2"},
 				"down": {"uv": [2, 2, 14, 14], "texture": "#0"}
+			}
+		},
+		{
+			"name": "inner",
+			"from": [14.01, 14.01, 14.01],
+			"to": [1.99, 1.99, 1.99],
+			"rotation": {"angle": 0, "axis": "x", "origin": [0, 1, -7]},
+			"faces": {
+				"north": {"uv": [14, 14, 2, 2], "texture": "#3"},
+				"east": {"uv": [14, 14, 2, 2], "texture": "#3"},
+				"south": {"uv": [14, 14, 2, 2], "texture": "#3"},
+				"west": {"uv": [14, 14, 2, 2], "texture": "#3"},
+				"up": {"uv": [14, 14, 2, 2], "texture": "#4"},
+				"down": {"uv": [14, 14, 2, 2], "texture": "#4"}
 			}
 		},
 		{
@@ -40,7 +57,7 @@
 			"origin": [0, 1, 0],
 			"rotation": [90, 0, 0],
 			"color": 0,
-			"children": [0, 1]
+			"children": [0, 1, 2]
 		}
 	]
 }
