@@ -14,7 +14,7 @@ public class HydraulicTankBlockEntity extends GenericHydraulicBlockEntity {
     public HydraulicTankBlockEntity(BlockPos pos, BlockState state) {
         super(HYDRAULIC_TANK_BLOCK_ENTITY, pos, state);
 
-        fluidCapacity = 10_000_000;
+        fluidCapacity = 4_000_000;
     }
 
     // Serialize the BlockEntity

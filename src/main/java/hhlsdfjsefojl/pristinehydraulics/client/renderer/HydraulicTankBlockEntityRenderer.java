@@ -13,17 +13,20 @@ import net.minecraft.client.render.block.entity.BlockEntityRenderer;
 import net.minecraft.client.render.block.entity.BlockEntityRendererFactory;
 import net.minecraft.client.render.item.ItemRenderer;
 import net.minecraft.client.render.model.json.ModelTransformationMode;
+import net.minecraft.client.render.model.json.Transformation;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.*;
+import org.apache.commons.compress.harmony.unpack200.IMatcher;
 import org.jetbrains.annotations.NotNull;
+import org.joml.Vector3f;
 
 @Environment(EnvType.CLIENT)
 public class HydraulicTankBlockEntityRenderer implements BlockEntityRenderer<HydraulicTankBlockEntity> {
 
     private final BlockEntityRendererFactory.Context context;
-    private static ItemStack itemStack = new ItemStack(Items.BLUE_STAINED_GLASS_PANE);
+    private ItemStack itemStack = new ItemStack(Items.WHITE_CONCRETE);
 
     public HydraulicTankBlockEntityRenderer(BlockEntityRendererFactory.Context context) {
         this.context = context;
@@ -33,10 +36,36 @@ public class HydraulicTankBlockEntityRenderer implements BlockEntityRenderer<Hyd
     public void render(@NotNull HydraulicTankBlockEntity entity, float tickDelta, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, int overlay) {
         ItemRenderer itemRenderer = MinecraftClient.getInstance().getItemRenderer();
 
-        double offset = Math.sin((entity.getWorld().getTime() + tickDelta) / 8.0) / 4.0;
         matrices.push();
-        matrices.translate(0.5f, 0.75f + offset, 0.5f);
-        itemRenderer.renderItem(itemStack, ModelTransformationMode.GROUND, 15, OverlayTexture.DEFAULT_UV, matrices, vertexConsumers, entity.getWorld(), 1);
+        matrices.translate(0.5f, 1.5f, 0.5f);
+
+        matrices.push();
+        matrices.translate(0f, 1.0f, 0f);
+        matrices.push();
+        Float s = (float)entity.fluidQty/(float)entity.fluidCapacity;
+        itemRenderer.renderItem(new ItemStack(Items.GLASS), ModelTransformationMode.GROUND, light, OverlayTexture.DEFAULT_UV, matrices, vertexConsumers, entity.getWorld(), 1);
+        matrices.scale(s,s,s);
+        itemRenderer.renderItem(itemStack, ModelTransformationMode.GROUND, light, OverlayTexture.DEFAULT_UV, matrices, vertexConsumers, entity.getWorld(), 1);
+        matrices.pop();
+        matrices.pop();
+
+        Direction[] dirs = Direction.values();
+        for (int i = 0; i < dirs.length; i++) {
+            Direction dir = dirs[i];
+            Integer rate = entity.flowRate[i];
+            matrices.push();
+            Vector3f vecbase = dir.getUnitVector();
+            Vector3f vec = vecbase.mul(0.2f);
+            matrices.translate(vec.x,vec.y,vec.z);
+            matrices.scale(0.25f,0.25f,0.25f);
+            itemRenderer.renderItem(new ItemStack(Items.GLASS), ModelTransformationMode.GROUND, light, OverlayTexture.DEFAULT_UV, matrices, vertexConsumers, entity.getWorld(), 1);
+            vec = vecbase.mul((float)rate/(float)entity.fluidCapacity * 16.0f);
+            matrices.push();
+            matrices.translate(vec.x,vec.y,vec.z);
+            itemRenderer.renderItem(itemStack, ModelTransformationMode.GROUND, light, OverlayTexture.DEFAULT_UV, matrices, vertexConsumers, entity.getWorld(), 1);
+            matrices.pop();
+            matrices.pop();
+        }
         matrices.pop();
 
     }

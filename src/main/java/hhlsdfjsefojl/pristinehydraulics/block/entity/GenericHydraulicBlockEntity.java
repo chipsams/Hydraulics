@@ -18,7 +18,7 @@ import static hhlsdfjsefojl.pristinehydraulics.PristineHydraulics.FACING_PROPERT
 public class GenericHydraulicBlockEntity extends BlockEntity implements HydraulicInterface {
 
     public int fluidCapacity = 1_000_000;
-    public float flowPortion = 0.1f;
+    public float flowPortion = 0.5f;
 
     public int fluidQty = 0;
     public int[] flowRate = {0,0,0,0,0,0};
@@ -71,21 +71,19 @@ public class GenericHydraulicBlockEntity extends BlockEntity implements Hydrauli
                         && targetEntity instanceof HydraulicInterface
                         && ((HydraulicInterface) targetEntity).acceptsFluid(targetState,dir.getOpposite())){
 
-                float targetFlow = Math.round(
-                        (
-                                be.getPressure(state,dir) -
-                                (((HydraulicInterface) targetEntity).getPressure(targetState, dir.getOpposite()))
-                        ) * be.fluidCapacity * be.flowPortion
-                );
+                float targetFlow = (
+                    be.getPressure(state,dir) -
+                    (((HydraulicInterface) targetEntity).getPressure(targetState, dir.getOpposite()))
+                ) * be.fluidCapacity * be.flowPortion;
 
-                be.flowRate[i] = (int) (be.flowRate[i] + (targetFlow - be.flowRate[i]) * 0.5f);
+                be.flowRate[i] = (int) (be.flowRate[i] * 0.0f + targetFlow * 1.0f);
                 be.fluidQty -= ((HydraulicInterface) targetEntity).sendFluid(targetState, dir.getOpposite(), Math.max(Math.min(be.flowRate[i], be.fluidQty),0));
 
             } else {
                 be.flowRate[i] = 0;
             };
-
         }
+        be.markDirty();
 
     }
 
@@ -93,7 +91,7 @@ public class GenericHydraulicBlockEntity extends BlockEntity implements Hydrauli
     public int sendFluid(BlockState block, Direction side, int fluid){
         int transferAmount = Math.min(fluidQty + fluid, fluidCapacity) - fluidQty;
         fluidQty += transferAmount;
-        return fluid - transferAmount;
+        return transferAmount;
     }
 
     public boolean acceptsFluid(BlockState block, Direction side) {
@@ -101,7 +99,7 @@ public class GenericHydraulicBlockEntity extends BlockEntity implements Hydrauli
     }
 
     public float getPressure(BlockState block, Direction side){
-        return this.fluidQty / fluidCapacity;
+        return (float) this.fluidQty / (float) fluidCapacity;
     }
 
     @Override

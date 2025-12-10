@@ -72,6 +72,6 @@ public class HydraulicTankBlock extends GenericHydraulicBlock {
     @Nullable
     @Override
     public BlockEntity createBlockEntity(BlockPos pos, BlockState state) {
-        return new HydraulicPipeBlockEntity(pos, state);
+        return new HydraulicTankBlockEntity(pos, state);
     }
 }
